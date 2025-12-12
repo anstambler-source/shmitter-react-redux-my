@@ -1,0 +1,1 @@
+export const valuesOfStats = ['followers', 'following'];
