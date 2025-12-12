@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import {useState} from 'react'
 import './App.css'
 import Navigation from "./components/Navigation.jsx";
 import Body from "./components/Body.jsx";
+import {ShmitterContext} from "./utils/context.js";
 
 function App() {
     const [user, setUser] = useState({
@@ -12,14 +13,22 @@ function App() {
     const [stats, setStats] = useState({
         followers: 42,
         following: 12,
-    });
+    })
 
-  return (
-      <div className={'app'}>
-          <Navigation user={user} />
-          <Body user={user} stats={stats}/>
-      </div>
-)
+    const changeAvatar = url => {
+        setUser({...user, avatar: url || user.avatar});
+    }
+
+    return (
+        <div className={'app'}>
+            <ShmitterContext value={{
+                user, stats, changeAvatar // user: user, stats: stats, mojno pisat bez value, esli klu4 sovpadaet c value
+            }}>
+                <Navigation/>
+                <Body/>
+            </ShmitterContext>
+        </div>
+    )
 }
 
 export default App
